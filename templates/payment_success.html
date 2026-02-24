@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Payment Successful ✅</h1>
+
+<script>
+    setTimeout(function(){
+        window.location.href = "{% url 'booking_confirmation' booking.id %}";
+    }, 2000);
+</script>
+
+
+{% endblock %}

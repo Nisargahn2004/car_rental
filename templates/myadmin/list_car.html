@@ -1,0 +1,94 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="fw-bold">Cars Management</h3>
+    <a href="{% url 'myadmin:add-car' %}" class="btn btn-primary">
+        + Add Car
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Image</th>
+                        <th>Brand</th>
+                        <th>Model</th>
+                        <th>Type</th>
+                        <th>Price / Day</th>
+                        <th>Status</th>
+                        <th width="200">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for car in cars %}
+                    <tr>
+
+                        <td>
+                            {% if car.image_url %}
+                                <img src="{{ car.image_url.url }}"
+                                     width="80"
+                                     height="60"
+                                     style="object-fit:cover; border-radius:6px;">
+                            {% else %}
+                                <span class="text-muted">No Image</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ car.brand }}</td>
+                        <td>{{ car.model }}</td>
+                        <td>{{ car.car_type }}</td>
+                        <td class="fw-bold text-primary">
+                            ₹ {{ car.base_price_per_day }}
+                        </td>
+                        <td>
+                            <span class="badge bg-success">
+                                {{ car.status|default:"Available" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="d-flex gap-2">
+
+                                <a href="{% url 'myadmin:detail-car' car.id %}"
+                                   class="btn btn-info btn-sm">
+                                    View
+                                </a>
+
+                                <a href="{% url 'myadmin:update-car' car.id %}"
+                                   class="btn btn-warning btn-sm">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'myadmin:delete-car' car.id %}"
+                                   class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No Cars Available
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

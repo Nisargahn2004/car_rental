@@ -1,0 +1,96 @@
+{% extends "admin_base.html" %}
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow p-4">
+
+        <h4 class="mb-4">📍 Locations</h4>
+
+        <!-- ADD FORM -->
+        <form method="post" class="mb-4">
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <input type="text" name="name"
+                           class="form-control"
+                           placeholder="Location Name" required>
+                </div>
+
+                <div class="col-md-4">
+                    <input type="text" name="city"
+                           class="form-control"
+                           placeholder="City">
+                </div>
+
+                <div class="col-md-4">
+                    <input type="text" name="state"
+                           class="form-control"
+                           placeholder="State">
+                </div>
+
+                <div class="col-md-4">
+                    <input type="text" name="country"
+                           class="form-control"
+                           placeholder="Country">
+                </div>
+
+                <div class="col-md-4">
+                    <input type="text" name="pincode"
+                           class="form-control"
+                           placeholder="Pincode">
+                </div>
+
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-primary">
+                        Add Location
+                    </button>
+                </div>
+
+            </div>
+        </form>
+
+        <!-- LIST -->
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>City</th>
+                        <th>State</th>
+                        <th>Country</th>
+                        <th>Pincode</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for obj in objects %}
+                    <tr>
+                        <td>{{ obj.name }}</td>
+                        <td>{{ obj.city }}</td>
+                        <td>{{ obj.state }}</td>
+                        <td>{{ obj.country }}</td>
+                        <td>{{ obj.pincode }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">
+                            No locations added yet
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="{% url 'myadmin:list-cars' %}" class="btn btn-secondary mt-3">
+            Back to Cars
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

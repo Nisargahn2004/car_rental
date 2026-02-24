@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmation{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+                <div class="card-header bg-success text-white text-center rounded-top-4">
+                    <h4 class="mb-0">✅ Booking Confirmed</h4>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="row mb-3">
+                        <div class="col-6"><strong>Booking ID</strong></div>
+                        <div class="col-6 text-end">#{{ booking.id }}</div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6"><strong>Car</strong></div>
+                        <div class="col-6 text-end">
+                            {{ booking.car.brand }} {{ booking.car.model }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6"><strong>Start Date</strong></div>
+                        <div class="col-6 text-end">
+                            {{ booking.start_date }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6"><strong>End Date</strong></div>
+                        <div class="col-6 text-end">
+                            {{ booking.end_date }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6"><strong>Price Per Day</strong></div>
+                        <div class="col-6 text-end text-primary">
+                            ₹ {{ booking.price_per_day }}
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row mb-3">
+                        <div class="col-6"><strong>Total Amount</strong></div>
+                        <div class="col-6 text-end fs-5 text-success">
+                            ₹ {{ booking.total_amount }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-6"><strong>Payment Status</strong></div>
+                        <div class="col-6 text-end">
+                            {% if payment.payment_status == "completed" %}
+                                <span class="badge bg-success">Completed</span>
+                            {% elif payment.payment_status == "pending" %}
+                                <span class="badge bg-warning text-dark">Pending</span>
+                            {% else %}
+                                <span class="badge bg-danger">Failed</span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-6"><strong>Paid At</strong></div>
+                        <div class="col-6 text-end">
+                            {{ payment.paid_at }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="card-footer text-center bg-light rounded-bottom-4">
+                    <a href="{% url 'my-bookings' %}" class="btn btn-primary">
+                        View My Bookings
+                    </a>
+
+                    <a href="{% url 'car-list' %}" class="btn btn-outline-secondary ms-2">
+                        Browse More Cars
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

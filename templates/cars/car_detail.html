@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Car Details{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row">
+
+        <!-- LEFT SIDE IMAGE -->
+        <div class="col-md-6">
+            <div class="card shadow">
+                {% if car.image_url %}
+                    <img src="{{ car.image_url.url }}"
+                         class="card-img-top"
+                         style="height:350px; object-fit:cover;">
+                {% else %}
+                    <img src="{% static 'images/default-car.jpg' %}"
+                         class="card-img-top"
+                         style="height:350px; object-fit:cover;">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE DETAILS -->
+        <div class="col-md-6">
+            <div class="card shadow p-3">
+
+                <h3>{{ car.brand }} {{ car.model }}</h3>
+                <h5 class="text-success">
+                    ₹ {{ car.base_price_per_day }} / day
+                </h5>
+
+                <table class="table table-sm mt-3">
+                    <tr><th>Car Type</th><td>{{ car.car_type }}</td></tr>
+                    <tr><th>Fuel Type</th><td>{{ car.fuel_type }}</td></tr>
+                    <tr><th>Transmission</th><td>{{ car.transmission }}</td></tr>
+                    <tr><th>Seats</th><td>{{ car.seats }}</td></tr>
+                    <tr><th>Mileage</th><td>{{ car.mileage }} km/l</td></tr>
+                    <tr><th>Color</th><td>{{ car.color }}</td></tr>
+                    <tr><th>Location</th><td>{{ car.current_location }}</td></tr>
+                    <tr>
+                        <th>Status</th>
+                        <td>
+                            {% if car.status == "Available" %}
+                                <span class="badge bg-success">Available</span>
+                            {% else %}
+                                <span class="badge bg-danger">Not Available</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- BOOKING FORM -->
+                {% if car.status == "Available" %}
+                <div class="mt-3">
+                    <h5>Book This Car</h5>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {{ bookcar_form.as_p }}
+
+                        <button type="submit" class="btn btn-primary mt-2">
+                            Book Now
+                        </button>
+                    </form>
+                </div>
+                {% else %}
+                    <div class="alert alert-danger mt-3">
+                        This car is currently not available.
+                    </div>
+                {% endif %}
+
+                <div class="mt-3">
+                    <a href="{% url 'car-list' %}" class="btn btn-secondary">
+                        Back to Cars
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

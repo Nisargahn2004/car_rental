@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}   <!-- ✅ Add this line -->
+
+{% block title %}Available Cars{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">Available Cars</h2>
+
+    <div class="row">
+
+        {% for car in cars %}
+        <div class="col-md-3 col-sm-6 mb-3">
+
+<a href="{% url 'car-detail' car.slug %}" class="text-decoration-none text-dark">
+
+<div class="card h-100 shadow-sm">
+
+{% if car.image_url %}
+    <img src="{{ car.image_url.url }}"
+         class="card-img-top"
+         style="height:150px; object-fit:cover;">
+{% else %}
+    <img src="{% static 'images/default-car.jpg' %}"
+         class="card-img-top"
+         style="height:150px; object-fit:cover;">
+{% endif %}
+
+<div class="card-body p-2">
+
+<h6 class="card-title mb-1">
+    {{ car.brand }} {{ car.model }}
+</h6>
+
+<p class="card-text small mb-1">
+
+<strong>Seats:</strong> {{ car.seats }} |
+<strong>Fuel:</strong> {{ car.fuel_type }} <br>
+
+<strong>₹ {{ car.base_price_per_day }}</strong> / day
+
+</p>
+
+</div>
+
+<div class="card-footer text-center p-1">
+
+{% if car.status == "Available" %}
+    <span class="badge bg-success small">Available</span>
+{% else %}
+    <span class="badge bg-danger small">Booked</span>
+{% endif %}
+
+</div>
+
+</div>
+</a>
+
+</div>
+
+        {% empty %}
+        <h4 class="text-center text-danger">
+            No Cars Available
+        </h4>
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "admin_base.html" %}
+{% block title %}Users{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">👥 Users</h3>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Date Joined</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for obj in objects %}
+                        <tr>
+                            <td>#{{ obj.id }}</td>
+                            <td>{{ obj.username }}</td>
+                            <td>{{ obj.email }}</td>
+                            <td>{{ obj.phone }}</td>
+
+                            <td>
+                                {% if obj.is_staff %}
+                                    <span class="badge bg-primary">Admin</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Customer</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ obj.date_joined|date:"d M Y" }}
+                            </td>
+
+                            <td>
+                                {% if obj.is_active %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-danger">Inactive</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                No users found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

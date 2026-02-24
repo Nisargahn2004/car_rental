@@ -1,0 +1,21 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h3>Update Car</h3>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn btn-success">
+                Update Car
+            </button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

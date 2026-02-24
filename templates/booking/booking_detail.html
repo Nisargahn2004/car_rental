@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Booking Details{% endblock %}
+
+{% block content %}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- BOOKING CARD -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white">
+                    <h5>Booking #{{ booking.id }}</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Car:</strong>
+                            <p>{{ booking.car }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>User:</strong>
+                            <p>{{ booking.user.username }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Start Date:</strong>
+                            <p>{{ booking.start_date }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>End Date:</strong>
+                            <p>{{ booking.end_date }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Total Days:</strong>
+                            <p>{{ booking.total_days }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Total Amount:</strong>
+                            <p class="text-success h5">
+                                ₹ {{ booking.total_amount }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <strong>Pickup Location:</strong>
+                            <p>{{ booking.pickup_location|default:"Not selected" }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Drop-off Location:</strong>
+                            <p>{{ booking.dropoff_location|default:"Not selected" }}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <strong>Status:</strong>
+                        {% if booking.booking_status == "pending" %}
+                            <span class="badge bg-warning">Pending</span>
+                        {% elif booking.booking_status == "confirmed" %}
+                            <span class="badge bg-success">Confirmed</span>
+                        {% elif booking.booking_status == "cancelled" %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- PAYMENT BUTTON -->
+            <div class="text-center">
+               <a href="{% url 'make_payment' booking_id=booking.id %}" class="btn btn-success">
+                    Proceed to Payment
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
